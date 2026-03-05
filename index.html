@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Flower Art</title>
+    <style>
+        body {
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .flower {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            background-color: pink;
+            border-radius: 50%;
+            animation: spin 3s infinite linear;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="flower" onclick="changeColor()"></div>
+    <script>
+        function changeColor() {
+            const flower = document.querySelector('.flower');
+            const colors = ['pink', 'yellow', 'blue', 'purple', 'red'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            flower.style.backgroundColor = randomColor;
+        }
+    </script>
+</body>
+</html>
